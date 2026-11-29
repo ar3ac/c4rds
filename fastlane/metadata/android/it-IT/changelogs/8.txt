@@ -1,0 +1,4 @@
+- Ottimizzato il rendering dei codici a barre con zoom di sistema e impostazioni di accessibilità.
+- Aggiunta visualizzazione barcode a schermo intero con rotazione rapida a 90° per facilitare la scansione alle casse.
+- Disabilitato il blocco metadati dipendenze Google Play negli APK release per build F-Droid pulite.
+- Versione app dinamica nelle Impostazioni e struttura metadati Fastlane ripulita.

@@ -202,6 +202,11 @@ fun SettingsScreen(
             }
 
             // Info Versione App e Crediti
+            val appVersion = remember(context) {
+                runCatching {
+                    context.packageManager.getPackageInfo(context.packageName, 0).versionName
+                }.getOrNull() ?: "1.5.1"
+            }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -210,7 +215,7 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "C4rds v1.5.0",
+                    text = "C4rds v$appVersion",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface

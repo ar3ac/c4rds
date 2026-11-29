@@ -68,7 +68,8 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 ## 🏛️ Architecture & Engineering Notes
 
 - **Unified Open-Source Scanner**: In [`BarcodeScannerEngine.kt`](app/src/main/java/io/github/ar3ac/c4rds/ui/scan/BarcodeScannerEngine.kt), CameraX YUV_420_888 luminance planes are extracted and transposed according to the hardware sensor rotation (`rotationDegrees`). Preallocated memory buffers prevent GC pauses, while dual binarization (`GlobalHistogramBinarizer` + `HybridBinarizer`) and inverted fallback deliver sub-10ms omnidirectional barcode scanning.
-- **Fastlane Metadata**: Packaged in `fastlane/metadata/android/` (`en-US` and `it-IT`) compliant with F-Droid and Google Play automated submission pipelines.
+- **Fastlane Metadata**: Packaged in `fastlane/metadata/android/` (`en-US` and `it-IT`) compliant with F-Droid automated submission pipelines.
+- **Clean F-Droid Release Builds**: Google Play `dependenciesInfo` metadata blocks are explicitly disabled in `app/build.gradle.kts` (`includeInApk = false`, `includeInBundle = false`), and `gradle-wrapper.properties` verifies Gradle downloads via `distributionSha256Sum`.
 - **Deep Link Navigation**: Handled in `NavGraph.kt` and `AndroidManifest.xml` supporting `c4rds://`, `mycards://`, and `https://c4rds.app/` URI schemes.
 - **Brand Fallback System**: Implemented in `BrandIcon.kt`, providing three tiers of visual representation: local custom asset -> cloud cache -> deterministic colored monogram badge.
 

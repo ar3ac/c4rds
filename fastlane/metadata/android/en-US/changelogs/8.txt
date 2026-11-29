@@ -1,0 +1,4 @@
+- Optimized barcode rendering for Android display zoom and accessibility scaling.
+- Added interactive fullscreen barcode dialog with 1-tap 90° rotation for easier supermarket checkout scanning.
+- Disabled Google Play dependency metadata block in release APKs for clean F-Droid builds.
+- Dynamic app version display in Settings and cleaned Fastlane metadata layout.

@@ -3,6 +3,7 @@
 - [x] Step 25: Allineamento ricetta F-Droid: commit SHA a 40 caratteri e rimozione di descrizioni duplicate in favore dei metadati Fastlane.
 - [x] Step 26: Aggiunto icon.png (512x512) nella struttura Fastlane (globale e localizzata en-US / it-IT) per cataloghi F-Droid.
 - [x] Step 27: Fix navigazione deep link / scorciatoie launcher da app già aperta in background (`navController.handleDeepLink`).
+- [x] Step 28: Preparazione release `v1.5.1` (versionCode 8) per F-Droid: disabilitato blocco `dependenciesInfo` in `app/build.gradle.kts`, versione dinamica in `SettingsScreen`, rimozione cartella fallback `fastlane/metadata/android/images/` non valida e aggiornamento ricetta `fdroid/io.github.ar3ac.c4rds.yml`.
 
 ---
 
