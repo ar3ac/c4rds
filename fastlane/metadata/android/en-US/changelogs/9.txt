@@ -1,0 +1,3 @@
+- Enabled R8 code minification and resource shrinking for significantly smaller release APKs (~3.2 MB).
+- Enabled signed, reproducible release builds with JDK 21 for F-Droid verification.
+- Added ProGuard/R8 keep rules to ensure reliable JSON backup and restore.

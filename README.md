@@ -69,7 +69,13 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 
 - **Unified Open-Source Scanner**: In [`BarcodeScannerEngine.kt`](app/src/main/java/io/github/ar3ac/c4rds/ui/scan/BarcodeScannerEngine.kt), CameraX YUV_420_888 luminance planes are extracted and transposed according to the hardware sensor rotation (`rotationDegrees`). Preallocated memory buffers prevent GC pauses, while dual binarization (`GlobalHistogramBinarizer` + `HybridBinarizer`) and inverted fallback deliver sub-10ms omnidirectional barcode scanning.
 - **Fastlane Metadata**: Packaged in `fastlane/metadata/android/` (`en-US` and `it-IT`) compliant with F-Droid automated submission pipelines.
-- **Clean F-Droid Release Builds**: Google Play `dependenciesInfo` metadata blocks are explicitly disabled in `app/build.gradle.kts` (`includeInApk = false`, `includeInBundle = false`), and `gradle-wrapper.properties` verifies Gradle downloads via `distributionSha256Sum`.
+- **Clean & Reproducible F-Droid Release Builds**:
+  - R8 code minification (`isMinifyEnabled = true`) and resource shrinking (`isShrinkResources = true`) enabled with explicit ProGuard rules for Gson backup DTOs.
+  - Google Play `dependenciesInfo` metadata blocks are explicitly disabled in `app/build.gradle.kts` (`includeInApk = false`, `includeInBundle = false`), and `gradle-wrapper.properties` verifies Gradle downloads via `distributionSha256Sum`.
+  - GitHub Releases publish signed release APKs built on JDK 21, verified bit-for-bit reproducible for F-Droid (`Binaries` & `AllowedAPKSigningKeys`).
+- **Permissions**:
+  - `android.permission.CAMERA`: Used strictly for live barcode/QR scanning via CameraX and ZXing.
+  - `android.permission.INTERNET`: Used exclusively to fetch public brand logos (`https://ar3ac.github.io/c4rds-share/brands.json`) and for optional user-initiated online logo search when adding/editing a card (Seeklogo / Clearbit / Favicon). Zero user data, cards, or telemetry are ever transmitted.
 - **Deep Link Navigation**: Handled in `NavGraph.kt` and `AndroidManifest.xml` supporting `c4rds://`, `mycards://`, and `https://c4rds.app/` URI schemes.
 - **Brand Fallback System**: Implemented in `BrandIcon.kt`, providing three tiers of visual representation: local custom asset -> cloud cache -> deterministic colored monogram badge.
 
@@ -79,7 +85,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 
 ### Prerequisites
 - Android SDK (API 34 compileSdk, minSdk 26)
-- JDK 17
+- JDK 21 (matches CI & F-Droid build environment for reproducible builds)
 - Gradle 8.5+
 
 ### Build Commands

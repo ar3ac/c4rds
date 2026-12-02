@@ -4,6 +4,7 @@
 - [x] Step 26: Aggiunto icon.png (512x512) nella struttura Fastlane (globale e localizzata en-US / it-IT) per cataloghi F-Droid.
 - [x] Step 27: Fix navigazione deep link / scorciatoie launcher da app già aperta in background (`navController.handleDeepLink`).
 - [x] Step 28: Preparazione release `v1.5.1` (versionCode 8) per F-Droid: disabilitato blocco `dependenciesInfo` in `app/build.gradle.kts`, versione dinamica in `SettingsScreen`, rimozione cartella fallback `fastlane/metadata/android/images/` non valida e aggiornamento ricetta `fdroid/io.github.ar3ac.c4rds.yml`.
+- [x] Step 29: Preparazione release `v1.5.2` (versionCode 9) per review F-Droid: abilitato R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) con regole ProGuard per Gson, configurato keystore e firma release su GitHub Actions (JDK 21) per Reproducible Builds (`Binaries` + `AllowedAPKSigningKeys`).
 
 ---
 
