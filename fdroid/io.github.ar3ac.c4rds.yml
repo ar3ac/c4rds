@@ -12,16 +12,19 @@ AutoName: C4rds
 
 RepoType: git
 Repo: https://github.com/ar3ac/c4rds.git
+Binaries: https://github.com/ar3ac/c4rds/releases/download/v%v/c4rds-v%v.apk
 
 Builds:
-  - versionName: 1.5.1
-    versionCode: 8
-    commit: d98977707cdbc9c103a67435526a3449a0859287
+  - versionName: 1.5.2
+    versionCode: 9
+    commit: 14cbc599fa1b72f81da2781ff6de5821a312cce2
     subdir: app
     gradle:
       - yes
 
+AllowedAPKSigningKeys: 88869b7156901b68421aa671f86ecb508c050cdef7e96e75fbbfff0f2995d990
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.5.1
-CurrentVersionCode: 8
+CurrentVersion: 1.5.2
+CurrentVersionCode: 9
