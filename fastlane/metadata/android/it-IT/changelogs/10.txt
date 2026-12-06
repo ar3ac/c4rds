@@ -1,0 +1,3 @@
+- Sostituito il vecchio host deep link inesistente c4rds.app con l'endpoint ufficiale https://ar3ac.github.io/c4rds-share/create in AndroidManifest e NavGraph.
+- Rimosso l'attributo autoVerify non verificato e lo schema HTTP in chiaro dai deep link.
+- Aggiornati test unitari e documentazione per allinearli all'URL reale di condivisione su GitHub Pages.
