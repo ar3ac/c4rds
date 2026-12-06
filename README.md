@@ -47,7 +47,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 - 📦 **Open JSON Backup & Cross-Device Sharing**:
   - Full backup/restore via Android Storage Access Framework (SAF) using open `.c4rds` JSON format (with embedded Base64 custom logos).
   - Selective import options: "Add to existing" or "Replace all".
-  - Deep Link & Web Sharing: Share individual cards with family via web links (`https://c4rds.app/create?...`) or shared `.c4rds` files.
+  - Deep Link & Web Sharing: Share individual cards with family via web links (`https://ar3ac.github.io/c4rds-share/create/?...`) or shared `.c4rds` files.
 
 ---
 
@@ -76,7 +76,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 - **Permissions**:
   - `android.permission.CAMERA`: Used strictly for live barcode/QR scanning via CameraX and ZXing.
   - `android.permission.INTERNET`: Used exclusively to fetch public brand logos (`https://ar3ac.github.io/c4rds-share/brands.json`) and for optional user-initiated online logo search when adding/editing a card (Seeklogo / Clearbit / Favicon). Zero user data, cards, or telemetry are ever transmitted.
-- **Deep Link Navigation**: Handled in `NavGraph.kt` and `AndroidManifest.xml` supporting `c4rds://`, `mycards://`, and `https://c4rds.app/` URI schemes.
+- **Deep Link Navigation**: Handled in `NavGraph.kt` and `AndroidManifest.xml` supporting `c4rds://`, `mycards://`, and `https://ar3ac.github.io/c4rds-share/create` URI schemes.
 - **Brand Fallback System**: Implemented in `BrandIcon.kt`, providing three tiers of visual representation: local custom asset -> cloud cache -> deterministic colored monogram badge.
 
 ---

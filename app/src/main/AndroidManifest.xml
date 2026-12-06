@@ -42,13 +42,15 @@
                 <data android:scheme="c4rds" />
             </intent-filter>
 
-            <!-- Deep link App Links: https://c4rds.app (Clickabile in Telegram) -->
-            <intent-filter android:autoVerify="true">
+            <!-- Deep link web: https://ar3ac.github.io/c4rds-share/create -->
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="c4rds.app" />
-                <data android:scheme="http" android:host="c4rds.app" />
+                <data
+                    android:scheme="https"
+                    android:host="ar3ac.github.io"
+                    android:pathPrefix="/c4rds-share/create" />
             </intent-filter>
 
             <!-- Deep link per aprire i file .c4rds condivisi -->

@@ -40,7 +40,7 @@ class BarcodeFormatTest {
         assertEquals(100, matrix128.height)
 
         // Test QR Code bit matrix generation
-        val matrixQr = writer.encode("https://c4rds.app", BarcodeFormat.QR_CODE, 100, 100)
+        val matrixQr = writer.encode("https://ar3ac.github.io/c4rds-share/", BarcodeFormat.QR_CODE, 100, 100)
         assertNotNull(matrixQr)
         assertEquals(100, matrixQr.width)
         assertEquals(100, matrixQr.height)
