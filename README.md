@@ -4,7 +4,7 @@ A native, ultra-fast, and 100% offline-first Android application to manage your 
 
 Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room Database, CameraX, and ZXing.
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)](https://android.com)
 [![Android CI](https://github.com/ar3ac/c4rds/actions/workflows/ci.yml/badge.svg)](https://github.com/ar3ac/c4rds/actions/workflows/ci.yml)
 [![F-Droid Ready](https://img.shields.io/badge/F--Droid-Ready-brightgreen.svg)](https://f-droid.org)
@@ -54,7 +54,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 ## 🛠️ Tech Stack
 
 - **Package ID**: `io.github.ar3ac.c4rds`
-- **License**: GNU General Public License v3.0 ([GPL-3.0](LICENSE))
+- **License**: GNU General Public License v3.0 or later ([GPL-3.0-or-later](LICENSE))
 - **Language**: Kotlin 1.9+
 - **UI Toolkit**: Jetpack Compose + Material 3
 - **Local Persistence**: Room Database + Coroutines & Flow
@@ -126,4 +126,8 @@ If you are a trademark owner and wish to request the removal of a brand icon fro
 
 ## 📄 License
 
-This project is licensed under the **GNU General Public License v3.0** - see the [LICENSE](LICENSE) file for details.
+Copyright (C) 2026 ar3ac
+
+This program is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation, **either version 3 of the License, or (at your option) any later version** (`GPL-3.0-or-later`).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for the full GNU General Public License v3.0 text.
