@@ -6,6 +6,7 @@
 - [x] Step 28: Preparazione release `v1.5.1` (versionCode 8) per F-Droid: disabilitato blocco `dependenciesInfo` in `app/build.gradle.kts`, versione dinamica in `SettingsScreen`, rimozione cartella fallback `fastlane/metadata/android/images/` non valida e aggiornamento ricetta `fdroid/io.github.ar3ac.c4rds.yml`.
 - [x] Step 29: Preparazione release `v1.5.2` (versionCode 9) per review F-Droid: abilitato R8 (`isMinifyEnabled = true`, `isShrinkResources = true`) con regole ProGuard per Gson, configurato keystore e firma release su GitHub Actions (JDK 21) per Reproducible Builds (`Binaries` + `AllowedAPKSigningKeys`).
 - [x] Step 30: Preparazione release `v1.5.3` (versionCode 10): sostituito il vecchio host deep link inesistente `c4rds.app` con `https://ar3ac.github.io/c4rds-share/create` in `AndroidManifest.xml`, `NavGraph.kt`, test e `README.md`, rimosso `autoVerify` non verificato e aggiornata la ricetta F-Droid / MR GitLab `!54026`.
+- [x] Step 31: Preparazione release `v1.5.4` (versionCode 11): corretta la doppia decodifica dei codici con `+`/`%`, ordine manuale preservato (modifica, ricerca, backup), conferma eliminazione dalla home, scansione di foto grandi, scorciatoie di tessere eliminate, rotazione dopo deep link e testi mancanti in inglese.
 
 ---
 
@@ -17,4 +18,3 @@
   - Visualizzazione delle tessere fedeltà direttamente dallo smartwatch al polso.
 - [ ] **Widget Android / Quick Settings Tile**:
   - Scorciatoia rapida alle carte preferite direttamente dal pannello notifiche o widget home.
-- [x] Step 31: Preparazione release `v1.5.4` (versionCode 11): corretta la doppia decodifica dei codici con `+`/`%`, ordine manuale preservato (modifica, ricerca, backup), conferma eliminazione dalla home, scansione di foto grandi, scorciatoie di tessere eliminate, rotazione dopo deep link e testi mancanti in inglese.
