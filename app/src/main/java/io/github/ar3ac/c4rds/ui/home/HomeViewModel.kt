@@ -45,14 +45,25 @@ class HomeViewModel(
         }
     }
 
-    fun updateCardsOrder(cards: List<CardEntity>) {
+    fun updateCardsOrder(visibleCards: List<CardEntity>) {
         viewModelScope.launch {
-            val updatedCards = cards.mapIndexed { index, card ->
-                card.copy(displayOrder = index)
-            }
-            repository.updateCardsOrder(updatedCards)
+            repository.updateCardsOrder(mergeReorderedCards(cards.value, visibleCards))
         }
     }
+}
+
+/**
+ * Applies the order of [visible] (possibly a filtered subset) to [all]: visible cards are
+ * rearranged among the positions they already occupy, hidden cards keep their place.
+ */
+internal fun mergeReorderedCards(all: List<CardEntity>, visible: List<CardEntity>): List<CardEntity> {
+    val byId = all.associateBy { it.id }
+    val reordered = visible.mapNotNull { byId[it.id] }
+    val visibleIds = reordered.map { it.id }.toSet()
+    val next = reordered.iterator()
+    return all
+        .map { if (it.id in visibleIds) next.next() else it }
+        .mapIndexed { index, card -> card.copy(displayOrder = index) }
 }
 
 class HomeViewModelFactory(

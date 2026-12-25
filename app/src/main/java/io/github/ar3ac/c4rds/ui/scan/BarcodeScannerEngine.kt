@@ -9,6 +9,15 @@ import com.google.zxing.*
 import com.google.zxing.common.GlobalHistogramBinarizer
 import com.google.zxing.common.HybridBinarizer
 
+data class ScannedBarcode(val value: String, val format: String)
+
+/** Smallest power-of-two sample size that brings the longest side within [maxSide]. */
+internal fun calculateSampleSize(width: Int, height: Int, maxSide: Int): Int {
+    var sampleSize = 1
+    while (maxOf(width, height) / sampleSize > maxSide) sampleSize *= 2
+    return sampleSize
+}
+
 class BarcodeScannerEngine {
 
     companion object {
@@ -173,18 +182,9 @@ class BarcodeScannerEngine {
 
         // Deliver result outside internal frame decoding block
         if (detectedResult != null) {
-            var rawValue = detectedResult.text ?: ""
-            var formatStr = mapFormatToString(detectedResult.barcodeFormat)
-
-            // Fix UPC-A to EAN-13 (leading 0)
-            if (detectedResult.barcodeFormat == BarcodeFormat.UPC_A && rawValue.length == 12) {
-                rawValue = "0$rawValue"
-                formatStr = "EAN_13"
-            }
-
-            if (rawValue.isNotBlank()) {
-                Log.d(TAG, "Barcode successfully detected: $rawValue ($formatStr)")
-                onSuccess(rawValue, formatStr)
+            toScannedBarcode(detectedResult)?.let { barcode ->
+                Log.d(TAG, "Barcode successfully detected (${barcode.format})")
+                onSuccess(barcode.value, barcode.format)
             }
         }
     }
@@ -218,62 +218,68 @@ class BarcodeScannerEngine {
         return null
     }
 
+    /**
+     * Decodes a barcode from an image. Blocking: call from a background thread.
+     * Large photos are downsampled to keep memory bounded, retrying at a higher resolution if needed.
+     */
     @Synchronized
-    fun scanUri(
-        context: Context,
-        uri: Uri,
-        onSuccess: (value: String, format: String) -> Unit,
-        onError: (message: String) -> Unit
-    ) {
+    fun scanUri(context: Context, uri: Uri): ScannedBarcode? {
         try {
-            val inputStream = context.contentResolver.openInputStream(uri)
-            val bitmap = BitmapFactory.decodeStream(inputStream)
-            inputStream?.close()
-
-            if (bitmap == null) {
-                onError(context.getString(io.github.ar3ac.c4rds.R.string.scan_no_barcode_found))
-                return
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.contentResolver.openInputStream(uri)?.use {
+                BitmapFactory.decodeStream(it, null, bounds)
             }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
-            val width = bitmap.width
-            val height = bitmap.height
-            val pixels = IntArray(width * height)
-            bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-
-            val source = RGBLuminanceSource(width, height, pixels)
-            var result = decodeLuminance(stillReader, source)
-
-            // If not found, try rotated 90 degrees
-            if (result == null) {
-                val rotatedPixels = IntArray(width * height)
-                for (y in 0 until height) {
-                    for (x in 0 until width) {
-                        rotatedPixels[x * height + (height - y - 1)] = pixels[x + y * width]
-                    }
-                }
-                val rotatedSource = RGBLuminanceSource(height, width, rotatedPixels)
-                result = decodeLuminance(stillReader, rotatedSource)
-            }
-
-            if (result != null) {
-                var rawValue = result.text ?: ""
-                var formatStr = mapFormatToString(result.barcodeFormat)
-
-                if (result.barcodeFormat == BarcodeFormat.UPC_A && rawValue.length == 12) {
-                    rawValue = "0$rawValue"
-                    formatStr = "EAN_13"
-                }
-
-                onSuccess(rawValue, formatStr)
-            } else {
-                onError(context.getString(io.github.ar3ac.c4rds.R.string.scan_no_barcode_found))
+            val sampleSizes = listOf(2048, 4096)
+                .map { calculateSampleSize(bounds.outWidth, bounds.outHeight, it) }
+                .distinct()
+            for (sampleSize in sampleSizes) {
+                val result = decodeSampled(context, uri, sampleSize) ?: continue
+                return toScannedBarcode(result)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error scanning URI", e)
-            onError(context.getString(io.github.ar3ac.c4rds.R.string.scan_no_barcode_found))
+        } catch (e: OutOfMemoryError) {
+            Log.e(TAG, "Image too large to scan", e)
         } finally {
             stillReader.reset()
         }
+        return null
+    }
+
+    private fun decodeSampled(context: Context, uri: Uri, sampleSize: Int): Result? {
+        val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+        val bitmap = context.contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, options)
+        } ?: return null
+
+        val width = bitmap.width
+        val height = bitmap.height
+        val pixels = IntArray(width * height)
+        bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+        bitmap.recycle()
+
+        decodeLuminance(stillReader, RGBLuminanceSource(width, height, pixels))?.let { return it }
+
+        // If not found, try rotated 90 degrees
+        val rotatedPixels = IntArray(width * height)
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                rotatedPixels[x * height + (height - y - 1)] = pixels[x + y * width]
+            }
+        }
+        return decodeLuminance(stillReader, RGBLuminanceSource(height, width, rotatedPixels))
+    }
+
+    private fun toScannedBarcode(result: Result): ScannedBarcode? {
+        val value = result.text ?: ""
+        if (value.isBlank()) return null
+        // Fix UPC-A to EAN-13 (leading 0)
+        if (result.barcodeFormat == BarcodeFormat.UPC_A && value.length == 12) {
+            return ScannedBarcode("0$value", "EAN_13")
+        }
+        return ScannedBarcode(value, mapFormatToString(result.barcodeFormat))
     }
 
     private fun rotateYuv(

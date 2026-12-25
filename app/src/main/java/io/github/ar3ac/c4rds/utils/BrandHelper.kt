@@ -41,7 +41,7 @@ object BrandHelper {
     }
 
     fun getBrandInfo(cardName: String, customLogoPath: String? = null): BrandInfo {
-        if (customLogoPath != null) {
+        if (customLogoPath != null && java.io.File(customLogoPath).exists()) {
             return BrandInfo(cardName, null, customLogoPath)
         }
         val nameLower = cardName.trim().lowercase()

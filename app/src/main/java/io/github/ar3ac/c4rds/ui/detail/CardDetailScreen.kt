@@ -207,7 +207,7 @@ fun CardDetailScreen(
                         if (barcodePainter != null) {
                             Image(
                                 painter = barcodePainter,
-                                contentDescription = "Codice a barre ${currentCard.name}",
+                                contentDescription = stringResource(R.string.barcode_content_description, currentCard.name),
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -251,7 +251,7 @@ fun CardDetailScreen(
                             }
                         } else {
                             Text(
-                                text = "Impossibile generare il barcode.\nVerifica il formato e il valore.",
+                                text = stringResource(R.string.barcode_generation_error),
                                 color = Color.Red,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(24.dp)

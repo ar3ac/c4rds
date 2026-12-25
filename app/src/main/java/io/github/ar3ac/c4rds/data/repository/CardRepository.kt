@@ -44,6 +44,7 @@ class CardRepository(
 
     suspend fun deleteCard(card: CardEntity) {
         cardDao.deleteCard(card)
+        ShortcutHelper.removeCardShortcuts(context, card.id)
     }
 
     suspend fun deleteAllCards() {

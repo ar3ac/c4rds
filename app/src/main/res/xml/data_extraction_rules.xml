@@ -7,5 +7,6 @@
     <device-transfer>
         <include domain="database" path="." />
         <include domain="sharedpref" path="." />
+        <include domain="file" path="custom_logos" />
     </device-transfer>
 </data-extraction-rules>

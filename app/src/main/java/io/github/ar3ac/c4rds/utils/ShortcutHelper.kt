@@ -133,7 +133,21 @@ object ShortcutHelper {
         }
 
         try {
-            ShortcutManagerCompat.addDynamicShortcuts(context, shortcuts)
+            // Replace the whole set, so that shortcuts of deleted cards do not linger
+            ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun removeCardShortcuts(context: Context, cardId: Long) {
+        try {
+            ShortcutManagerCompat.removeDynamicShortcuts(context, listOf("dynamic_card_$cardId"))
+            ShortcutManagerCompat.disableShortcuts(
+                context,
+                listOf("card_shortcut_$cardId", "dynamic_card_$cardId"),
+                context.getString(R.string.shortcut_card_removed)
+            )
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -146,7 +160,7 @@ object ShortcutHelper {
                 val shortcutManager = context.getSystemService(android.content.pm.ShortcutManager::class.java)
                 val pinnedShortcuts = shortcutManager?.pinnedShortcuts?.map { it.id } ?: emptyList()
                 if (pinnedShortcuts.isNotEmpty()) {
-                    shortcutManager?.disableShortcuts(pinnedShortcuts, "Tessera non più presente nel portafoglio")
+                    shortcutManager?.disableShortcuts(pinnedShortcuts, context.getString(R.string.shortcut_card_removed))
                 }
             }
         } catch (e: Exception) {

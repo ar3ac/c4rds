@@ -23,7 +23,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        activeIntent = intent
+        // On recreation (e.g. rotation) the back stack is restored: do not replay the original deep link
+        if (savedInstanceState == null) {
+            activeIntent = intent
+        }
 
         lifecycleScope.launch {
             CloudBrandManager.sync(applicationContext)

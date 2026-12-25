@@ -2,6 +2,7 @@ package io.github.ar3ac.c4rds.data.backup
 
 import android.content.Context
 import android.net.Uri
+import io.github.ar3ac.c4rds.R
 import io.github.ar3ac.c4rds.data.model.CardEntity
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -16,7 +17,8 @@ data class BackupCardDto(
     @SerializedName("barcodeFormat") val barcodeFormat: String,
     @SerializedName("favorite") val favorite: Boolean = false,
     @SerializedName("owner") val owner: String? = "",
-    @SerializedName("customLogoBase64") val customLogoBase64: String? = null
+    @SerializedName("customLogoBase64") val customLogoBase64: String? = null,
+    @SerializedName("displayOrder") val displayOrder: Int = 0
 )
 
 data class BackupDataDto(
@@ -44,7 +46,8 @@ object BackupManager {
                     barcodeFormat = card.barcodeFormat,
                     favorite = card.favorite,
                     owner = card.owner,
-                    customLogoBase64 = base64Logo
+                    customLogoBase64 = base64Logo,
+                    displayOrder = card.displayOrder
                 )
             }
             val backupData = BackupDataDto(version = 1, cards = dtos)
@@ -54,7 +57,7 @@ object BackupManager {
                 OutputStreamWriter(outputStream, Charsets.UTF_8).use { writer ->
                     writer.write(jsonString)
                 }
-            } ?: throw IllegalStateException("Impossibile aprire lo stream di scrittura per l'URI fornito.")
+            } ?: throw IllegalStateException(context.getString(R.string.backup_error_write))
         }
     }
 
@@ -64,13 +67,13 @@ object BackupManager {
                 BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8)).use { reader ->
                     reader.readText()
                 }
-            } ?: throw IllegalStateException("Impossibile leggere il file dal percorso selezionato.")
+            } ?: throw IllegalStateException(context.getString(R.string.backup_error_read))
 
             val backupData = gson.fromJson(jsonString, BackupDataDto::class.java)
-                ?: throw IllegalArgumentException("File JSON non valido o vuoto.")
+                ?: throw IllegalArgumentException(context.getString(R.string.backup_error_invalid))
 
             if (backupData.version > 1) {
-                throw IllegalArgumentException("Versione backup (${backupData.version}) non supportata. Aggiorna l'app C4rds.")
+                throw IllegalArgumentException(context.getString(R.string.backup_error_version, backupData.version))
             }
 
             backupData.cards.map { dto ->
@@ -90,12 +93,13 @@ object BackupManager {
                 }
 
                 CardEntity(
-                    name = dto.name.ifBlank { "Senza Nome" },
+                    name = dto.name.ifBlank { context.getString(R.string.untitled_card) },
                     barcodeValue = dto.barcodeValue,
                     barcodeFormat = dto.barcodeFormat,
                     favorite = dto.favorite,
                     owner = dto.owner ?: "",
-                    customLogoPath = customLogoPath
+                    customLogoPath = customLogoPath,
+                    displayOrder = dto.displayOrder
                 )
             }
         }
@@ -117,7 +121,8 @@ object BackupManager {
                     barcodeFormat = card.barcodeFormat,
                     favorite = card.favorite,
                     owner = card.owner,
-                    customLogoBase64 = base64Logo
+                    customLogoBase64 = base64Logo,
+                    displayOrder = card.displayOrder
                 )
             }
             val backupData = BackupDataDto(version = 1, cards = dtos)
@@ -140,15 +145,15 @@ object BackupManager {
             val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                 type = "*/*"
                 putExtra(android.content.Intent.EXTRA_STREAM, uri)
-                putExtra(android.content.Intent.EXTRA_SUBJECT, "Tessere C4rds")
-                putExtra(android.content.Intent.EXTRA_TEXT, "Ecco tutte le mie tessere! Apri questo file con l'app C4rds per importarle.")
+                putExtra(android.content.Intent.EXTRA_SUBJECT, context.getString(R.string.share_wallet_subject))
+                putExtra(android.content.Intent.EXTRA_TEXT, context.getString(R.string.share_wallet_text))
                 addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
-            context.startActivity(android.content.Intent.createChooser(shareIntent, "Condividi Portafoglio"))
+            context.startActivity(android.content.Intent.createChooser(shareIntent, context.getString(R.string.share_wallet_chooser)))
         } catch (e: Exception) {
             e.printStackTrace()
-            android.widget.Toast.makeText(context, "Errore durante la condivisione", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, context.getString(R.string.share_wallet_error), android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 }

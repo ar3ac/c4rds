@@ -54,7 +54,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.ar3ac.c4rds.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
@@ -67,6 +70,16 @@ fun BarcodeScannerScreen(
 ) {
     val context = LocalContext.current
     val scannerEngine = remember { BarcodeScannerEngine() }
+    val scope = rememberCoroutineScope()
+
+    // Camera and gallery scans can finish together: navigate only once
+    var isDelivered by remember { mutableStateOf(false) }
+    val deliverBarcode = { value: String, format: String ->
+        if (!isDelivered) {
+            isDelivered = true
+            onBarcodeDetected(value, format)
+        }
+    }
     var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
@@ -86,16 +99,18 @@ fun BarcodeScannerScreen(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) {
-            scannerEngine.scanUri(
-                context = context,
-                uri = uri,
-                onSuccess = { rawValue, formatStr ->
-                    onBarcodeDetected(rawValue, formatStr)
-                },
-                onError = { msg ->
-                    android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+            scope.launch {
+                val barcode = withContext(Dispatchers.IO) { scannerEngine.scanUri(context, uri) }
+                if (barcode != null) {
+                    deliverBarcode(barcode.value, barcode.format)
+                } else {
+                    android.widget.Toast.makeText(
+                        context,
+                        context.getString(R.string.scan_no_barcode_found),
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
                 }
-            )
+            }
         }
     }
 
@@ -135,7 +150,7 @@ fun BarcodeScannerScreen(
             if (hasCameraPermission) {
                 CameraPreviewWithAnalyzer(
                     scannerEngine = scannerEngine,
-                    onBarcodeDetected = onBarcodeDetected
+                    onBarcodeDetected = deliverBarcode
                 )
             } else {
                 Column(
@@ -305,7 +320,7 @@ fun CameraPreviewWithAnalyzer(
                                         try {
                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                         } catch (_: Exception) {}
-                                        Log.d("BarcodeScanner", "Navigating with barcode: $rawValue ($formatStr)")
+                                        Log.d("BarcodeScanner", "Navigating with detected barcode ($formatStr)")
                                         onBarcodeDetected(rawValue, formatStr)
                                     }
                                 }

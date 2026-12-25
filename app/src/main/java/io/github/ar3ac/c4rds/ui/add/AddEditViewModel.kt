@@ -51,6 +51,9 @@ class AddEditViewModel(
     // Flag per tracciare se l'utente ha modificato manualmente il formato via menu a tendina
     private var isUserCustomFormat = initialFormat.isNotBlank()
 
+    // Preserved across edits so that saving does not reset the manual sort position
+    private var displayOrder = 0
+
     init {
         if (cardId > 0) {
             isEditMode = true
@@ -62,6 +65,7 @@ class AddEditViewModel(
                     barcodeValue = existing.barcodeValue
                     barcodeFormat = existing.barcodeFormat
                     favorite = existing.favorite
+                    displayOrder = existing.displayOrder
                     customLogoPath = existing.customLogoPath
                     isUserCustomFormat = true
                 }
@@ -121,7 +125,7 @@ class AddEditViewModel(
 
                 // 2. Clearbit Autocomplete -> Google Favicon (Fallback)
                 try {
-                    val url = "https://autocomplete.clearbit.com/v1/companies/suggest?query=${query.trim().replace(" ", "")}"
+                    val url = "https://autocomplete.clearbit.com/v1/companies/suggest?query=${java.net.URLEncoder.encode(query.trim().replace(" ", ""), "UTF-8")}"
                     val connection = URL(url).openConnection() as java.net.HttpURLConnection
                     connection.connectTimeout = 5000
                     connection.readTimeout = 5000
@@ -274,6 +278,7 @@ class AddEditViewModel(
             if (isEditMode) {
                 val cardToUpdate = CardEntity(
                     id = cardId,
+                    displayOrder = displayOrder,
                     name = name.trim(),
                     owner = owner.trim(),
                     barcodeValue = cleanedBarcodeValue,

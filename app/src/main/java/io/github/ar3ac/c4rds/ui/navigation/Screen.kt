@@ -30,6 +30,8 @@ sealed class Screen(val route: String) {
 }
 
 object UriUtil {
-    fun encode(value: String): String = java.net.URLEncoder.encode(value, "UTF-8")
-    fun decode(value: String): String = java.net.URLDecoder.decode(value, "UTF-8")
+    // Navigation decodes query arguments once with Uri.decode, which does not turn "+" into a space.
+    // Spaces must therefore be encoded as %20, and arguments must not be decoded a second time.
+    fun encode(value: String): String =
+        java.net.URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 }

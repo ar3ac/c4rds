@@ -115,4 +115,18 @@
     <!-- Legal Disclaimer -->
     <string name="legal_disclaimer_title">Legal Disclaimer</string>
     <string name="legal_disclaimer_text">All brand names, logos, and trademarks displayed in C4rds are the property of their respective owners. Their inclusion is purely nominative and descriptive, intended solely to help users identify their personal loyalty cards. C4rds is an independent open-source project and is not affiliated with, sponsored, or endorsed by any brand.</string>
+
+    <!-- Backup, sharing and barcode messages -->
+    <string name="untitled_card">Untitled</string>
+    <string name="barcode_content_description">Barcode of %s</string>
+    <string name="barcode_generation_error">Unable to generate the barcode.\nCheck the format and value.</string>
+    <string name="shortcut_card_removed">This card is no longer in your wallet</string>
+    <string name="share_wallet_subject">C4rds cards</string>
+    <string name="share_wallet_text">Here are all my cards! Open this file with the C4rds app to import them.</string>
+    <string name="share_wallet_chooser">Share wallet</string>
+    <string name="share_wallet_error">Unable to share the wallet</string>
+    <string name="backup_error_write">Unable to write to the selected location.</string>
+    <string name="backup_error_read">Unable to read the selected file.</string>
+    <string name="backup_error_invalid">Invalid or empty backup file.</string>
+    <string name="backup_error_version">Unsupported backup version (%d). Please update C4rds.</string>
 </resources>

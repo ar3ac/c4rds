@@ -45,6 +45,15 @@ class SettingsViewModel(
         }
     }
 
+    private var handledImportUri: Uri? = null
+
+    /** Handles a file opened from another app once, even if the screen is recreated. */
+    fun prepareImportOnce(context: Context, uri: Uri) {
+        if (uri == handledImportUri) return
+        handledImportUri = uri
+        prepareImport(context, uri)
+    }
+
     fun prepareImport(context: Context, uri: Uri) {
         viewModelScope.launch {
             val result = BackupManager.importFromJson(context, uri)
@@ -79,7 +88,11 @@ class SettingsViewModel(
     fun confirmImportMerge(context: Context) {
         val cards = pendingImportCards ?: return
         viewModelScope.launch {
-            repository.insertAll(cards)
+            // Append after the existing cards when either side has a manual order
+            val lastOrder = repository.allCards.first().maxOfOrNull { it.displayOrder } ?: 0
+            val hasManualOrder = lastOrder > 0 || cards.any { it.displayOrder > 0 }
+            val offset = if (hasManualOrder) lastOrder + 1 else 0
+            repository.insertAll(cards.map { it.copy(displayOrder = it.displayOrder + offset) })
             statusMessage = context.getString(io.github.ar3ac.c4rds.R.string.backup_restore_merge_success, cards.size)
             isError = false
             pendingImportCards = null

@@ -57,6 +57,7 @@ fun HomeScreen(
 ) {
     val allCards by viewModel.cards.collectAsState()
     var showAddDialog by remember { mutableStateOf(false) }
+    var cardToDelete by remember { mutableStateOf<CardEntity?>(null) }
     val context = LocalContext.current
 
     val filteredCards = remember(allCards, viewModel.searchQuery) {
@@ -157,6 +158,7 @@ fun HomeScreen(
             if (filteredCards.isEmpty()) {
                 EmptyStateView(
                     isSearch = viewModel.searchQuery.isNotEmpty(),
+                    query = viewModel.searchQuery.trim(),
                     onAddClick = { showAddDialog = true }
                 )
             } else {
@@ -199,17 +201,40 @@ fun HomeScreen(
                                     onClick = { onCardClick(card.id) },
                                     onToggleFavorite = {
                                         viewModel.toggleFavorite(card) {
-                                            Toast.makeText(context, "Puoi avere al massimo 3 tessere preferite per i comandi rapidi.", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.favorite_max_limit), Toast.LENGTH_SHORT).show()
                                         }
                                     },
                                     onEdit = { onEditClick(card.id) },
-                                    onDelete = { viewModel.deleteCard(card) }
+                                    onDelete = { cardToDelete = card }
                                 )
                             }
                         }
                     }
                 }
             }
+        }
+
+        cardToDelete?.let { card ->
+            AlertDialog(
+                onDismissRequest = { cardToDelete = null },
+                title = { Text(stringResource(R.string.delete_card_title)) },
+                text = { Text(stringResource(R.string.delete_card_message, card.name)) },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            cardToDelete = null
+                            viewModel.deleteCard(card)
+                        }
+                    ) {
+                        Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { cardToDelete = null }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            )
         }
 
         if (showAddDialog) {
@@ -428,6 +453,7 @@ fun CardItemRow(
 @Composable
 fun EmptyStateView(
     isSearch: Boolean,
+    query: String,
     onAddClick: () -> Unit
 ) {
     Column(
@@ -452,7 +478,7 @@ fun EmptyStateView(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = if (isSearch)
-                stringResource(R.string.no_results_for, "")
+                stringResource(R.string.no_results_for, query)
             else
                 stringResource(R.string.no_cards_hint),
             style = MaterialTheme.typography.bodyMedium,

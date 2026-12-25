@@ -108,15 +108,10 @@ fun NavGraph(
             )
         ) { backStackEntry ->
             val cardId = backStackEntry.arguments?.getLong("cardId") ?: -1L
-            val rawValue = backStackEntry.arguments?.getString("initialValue") ?: ""
-            val rawFormat = backStackEntry.arguments?.getString("initialFormat") ?: ""
-            val rawName = backStackEntry.arguments?.getString("initialName") ?: ""
-            val rawOwner = backStackEntry.arguments?.getString("initialOwner") ?: ""
-
-            val initialValue = if (rawValue.isNotBlank()) UriUtil.decode(rawValue) else ""
-            val initialFormat = if (rawFormat.isNotBlank()) UriUtil.decode(rawFormat) else ""
-            val initialName = if (rawName.isNotBlank()) UriUtil.decode(rawName) else ""
-            val initialOwner = if (rawOwner.isNotBlank()) UriUtil.decode(rawOwner) else ""
+            val initialValue = backStackEntry.arguments?.getString("initialValue") ?: ""
+            val initialFormat = backStackEntry.arguments?.getString("initialFormat") ?: ""
+            val initialName = backStackEntry.arguments?.getString("initialName") ?: ""
+            val initialOwner = backStackEntry.arguments?.getString("initialOwner") ?: ""
 
             val viewModel: AddEditViewModel = viewModel(
                 factory = AddEditViewModelFactory(repository, cardId, initialValue, initialFormat, initialName, initialOwner)
@@ -189,11 +184,9 @@ fun NavGraph(
 
             val importUriString = backStackEntry.arguments?.getString("importUri") ?: ""
             if (importUriString.isNotBlank()) {
-                val decodedUri = UriUtil.decode(importUriString)
-                val uri = android.net.Uri.parse(decodedUri)
-                // Usiamo un flag o LaunchedEffect nel ViewModel/Screen, ma per semplicità passiamo l'URI al ViewModel se non è stato ancora processato
+                val uri = android.net.Uri.parse(importUriString)
                 androidx.compose.runtime.LaunchedEffect(uri) {
-                    viewModel.prepareImport(navController.context, uri)
+                    viewModel.prepareImportOnce(navController.context, uri)
                 }
             }
 
