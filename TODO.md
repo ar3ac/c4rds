@@ -17,3 +17,4 @@
   - Visualizzazione delle tessere fedeltà direttamente dallo smartwatch al polso.
 - [ ] **Widget Android / Quick Settings Tile**:
   - Scorciatoia rapida alle carte preferite direttamente dal pannello notifiche o widget home.
+- [x] Step 31: Preparazione release `v1.5.4` (versionCode 11): corretta la doppia decodifica dei codici con `+`/`%`, ordine manuale preservato (modifica, ricerca, backup), conferma eliminazione dalla home, scansione di foto grandi, scorciatoie di tessere eliminate, rotazione dopo deep link e testi mancanti in inglese.

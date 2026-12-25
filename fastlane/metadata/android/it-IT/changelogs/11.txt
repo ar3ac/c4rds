@@ -1,0 +1,6 @@
+- Corretti i codici contenenti + o % che venivano alterati o bloccavano l'app.
+- L'ordine manuale delle tessere resta dopo modifiche, ricerche e ripristino del backup.
+- L'eliminazione dalla schermata principale ora chiede conferma.
+- La scansione di foto grandi dalla galleria non rischia più di esaurire la memoria.
+- Corrette le scorciatoie di tessere eliminate e la navigazione dopo la rotazione.
+- Completata la traduzione inglese.

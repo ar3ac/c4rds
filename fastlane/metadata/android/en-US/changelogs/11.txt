@@ -1,0 +1,6 @@
+- Fixed barcodes containing + or % being altered or crashing the app.
+- Manual card order is now kept when editing, searching, and restoring a backup.
+- Deleting a card from the home screen now asks for confirmation.
+- Scanning large gallery photos no longer risks running out of memory.
+- Fixed shortcuts of deleted cards and navigation after screen rotation.
+- Completed English translation.
