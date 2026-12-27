@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import io.github.ar3ac.c4rds.utils.BarcodeGenerator
 import io.github.ar3ac.c4rds.utils.BrandHelper
 import io.github.ar3ac.c4rds.utils.KeepScreenBright
+import io.github.ar3ac.c4rds.utils.ShareLink
 import io.github.ar3ac.c4rds.utils.ShortcutHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -100,12 +101,7 @@ fun CardDetailScreen(
                         IconButton(onClick = {
                             val sendIntent: Intent = Intent().apply {
                                 action = Intent.ACTION_SEND
-                                val safeName = android.net.Uri.encode(currentCard.name)
-                                val safeBarcode = android.net.Uri.encode(currentCard.barcodeValue)
-                                val safeFormat = android.net.Uri.encode(currentCard.barcodeFormat)
-                                val safeOwner = android.net.Uri.encode(currentCard.owner)
-                                val shareLink = "https://ar3ac.github.io/c4rds-share/create/?name=$safeName&barcode=$safeBarcode&format=$safeFormat&owner=$safeOwner"
-                                
+                                val shareLink = ShareLink.create(currentCard)
                                 val text = context.getString(R.string.share_card_text, currentCard.name, currentCard.barcodeValue, shareLink)
                                 putExtra(Intent.EXTRA_TEXT, text)
                                 type = "text/plain"

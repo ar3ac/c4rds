@@ -47,7 +47,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 - 📦 **Open JSON Backup & Cross-Device Sharing**:
   - Full backup/restore via Android Storage Access Framework (SAF) using open `.c4rds` JSON format (with embedded Base64 custom logos).
   - Selective import options: "Add to existing" or "Replace all".
-  - Deep Link & Web Sharing: Share individual cards with family via web links (`https://ar3ac.github.io/c4rds-share/create/?...`) or shared `.c4rds` files.
+  - Deep Link & Web Sharing: Share individual cards with family via web links (`https://ar3ac.github.io/c4rds-share/create/#...`; the card data stays in the URL fragment, which is never sent to the server) or shared `.c4rds` files.
 
 ---
 

@@ -43,7 +43,7 @@ class BarcodeScannerEngine {
     }
 
     // Thorough reader for static gallery images (uses TRY_HARDER)
-    private val stillReader = MultiFormatReader().apply {
+    internal val stillReader = MultiFormatReader().apply {
         val hints = mapOf<DecodeHintType, Any>(
             DecodeHintType.POSSIBLE_FORMATS to listOf(
                 BarcodeFormat.EAN_13,
@@ -58,7 +58,9 @@ class BarcodeScannerEngine {
                 BarcodeFormat.CODABAR,
                 BarcodeFormat.DATA_MATRIX
             ),
-            DecodeHintType.TRY_HARDER to java.lang.Boolean.TRUE
+            DecodeHintType.TRY_HARDER to java.lang.Boolean.TRUE,
+            // Keep the Codabar start/stop letters: some readers expect them
+            DecodeHintType.RETURN_CODABAR_START_END to java.lang.Boolean.TRUE
         )
         setHints(hints)
     }

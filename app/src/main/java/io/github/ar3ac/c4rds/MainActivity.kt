@@ -15,6 +15,7 @@ import io.github.ar3ac.c4rds.ui.navigation.NavGraph
 import io.github.ar3ac.c4rds.ui.navigation.Screen
 import io.github.ar3ac.c4rds.ui.theme.MyCardsTheme
 import io.github.ar3ac.c4rds.utils.CloudBrandManager
+import io.github.ar3ac.c4rds.utils.ShareLink
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -25,6 +26,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // On recreation (e.g. rotation) the back stack is restored: do not replay the original deep link
         if (savedInstanceState == null) {
+            intent = resolveShareLink(intent)
             activeIntent = intent
         }
 
@@ -63,7 +65,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
-        setIntent(intent)
-        activeIntent = intent
+        val resolved = resolveShareLink(intent)
+        setIntent(resolved)
+        activeIntent = resolved
+    }
+
+    /** Navigation cannot read arguments from a URL fragment: turn share links into c4rds:// links. */
+    private fun resolveShareLink(intent: Intent?): Intent? {
+        val deepLink = intent?.dataString?.let(ShareLink::toDeepLink) ?: return intent
+        return Intent(intent).setData(Uri.parse(deepLink))
     }
 }

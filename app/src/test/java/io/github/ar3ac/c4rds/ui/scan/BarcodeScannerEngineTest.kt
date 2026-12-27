@@ -96,4 +96,12 @@ class BarcodeScannerEngineTest {
         assertNotNull("Inverted barcode should decode with invert fallback", result)
         assertEquals(code, result?.text)
     }
+
+    @Test
+    fun testCodabarKeepsStartAndStopLetters() {
+        val source = generateLuminanceSource("A123456B", BarcodeFormat.CODABAR, 600, 200)
+        val result = engine.decodeLuminance(engine.stillReader, source)
+        assertEquals("A123456B", result?.text)
+        assertEquals(BarcodeFormat.CODABAR, result?.barcodeFormat)
+    }
 }

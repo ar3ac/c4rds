@@ -102,9 +102,7 @@ fun NavGraph(
             deepLinks = listOf(
                 navDeepLink { uriPattern = "mycards://add" },
                 navDeepLink { uriPattern = "mycards://create?name={initialName}&barcode={initialValue}&format={initialFormat}&owner={initialOwner}" },
-                navDeepLink { uriPattern = "c4rds://create?name={initialName}&barcode={initialValue}&format={initialFormat}&owner={initialOwner}" },
-                navDeepLink { uriPattern = "https://ar3ac.github.io/c4rds-share/create/?name={initialName}&barcode={initialValue}&format={initialFormat}&owner={initialOwner}" },
-                navDeepLink { uriPattern = "https://ar3ac.github.io/c4rds-share/create?name={initialName}&barcode={initialValue}&format={initialFormat}&owner={initialOwner}" }
+                navDeepLink { uriPattern = "c4rds://create?name={initialName}&barcode={initialValue}&format={initialFormat}&owner={initialOwner}" }
             )
         ) { backStackEntry ->
             val cardId = backStackEntry.arguments?.getLong("cardId") ?: -1L

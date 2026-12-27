@@ -43,6 +43,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import io.github.ar3ac.c4rds.data.model.CardEntity
 import io.github.ar3ac.c4rds.utils.BrandHelper
+import io.github.ar3ac.c4rds.utils.ShareLink
 import io.github.ar3ac.c4rds.utils.ShortcutHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -417,12 +418,7 @@ fun CardItemRow(
                         text = { Text(stringResource(R.string.menu_share)) },
                         onClick = {
                             menuExpanded = false
-                            val safeName = android.net.Uri.encode(card.name)
-                            val safeBarcode = android.net.Uri.encode(card.barcodeValue)
-                            val safeFormat = android.net.Uri.encode(card.barcodeFormat)
-                            val safeOwner = android.net.Uri.encode(card.owner)
-                            val shareLink = "https://ar3ac.github.io/c4rds-share/create/?name=$safeName&barcode=$safeBarcode&format=$safeFormat&owner=$safeOwner"
-                            
+                            val shareLink = ShareLink.create(card)
                             val text = context.getString(R.string.share_card_text, card.name, card.barcodeValue, shareLink)
                             val sendIntent = Intent().apply {
                                 action = Intent.ACTION_SEND
