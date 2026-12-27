@@ -8,12 +8,14 @@
 - [x] Step 30: Preparazione release `v1.5.3` (versionCode 10): sostituito il vecchio host deep link inesistente `c4rds.app` con `https://ar3ac.github.io/c4rds-share/create` in `AndroidManifest.xml`, `NavGraph.kt`, test e `README.md`, rimosso `autoVerify` non verificato e aggiornata la ricetta F-Droid / MR GitLab `!54026`.
 - [x] Step 31: Preparazione release `v1.5.4` (versionCode 11): corretta la doppia decodifica dei codici con `+`/`%`, ordine manuale preservato (modifica, ricerca, backup), conferma eliminazione dalla home, scansione di foto grandi, scorciatoie di tessere eliminate, rotazione dopo deep link e testi mancanti in inglese.
 - [x] Step 32: Preparazione release `v1.5.5` (versionCode 12), dal test di fearmikey sulla MR `!54026`: ricerca loghi solo su richiesta e testi privacy corretti, fallback Code 128 per cifra di controllo errata, titolo leggibile nel dettaglio, menu unico per il logo (con rimozione), nuove tessere in fondo, preferiti nelle scorciatoie, loghi Pam/MD/Crai solo su parola intera.
+- [x] Step 33: Preparazione release `v1.5.6` (versionCode 13): dati della tessera nel frammento `#` dei link di condivisione (mai inviati al server), pagina `c4rds-share` in inglese e italiano, lettere start/stop Codabar conservate nella scansione da immagine.
 
 ---
 
 ## 💡 Idee per V2 (Roadmap Futura)
 
-- [ ] **v1.5.6**: apertura file `.c4rds` da Files, lettere start/stop Codabar, link di condivisione con `#` e pagina web in inglese, loghi ridotti a 512 px e inclusi nel backup cloud.
+- [ ] **Idee per versioni future**: loghi ridotti a 512 px e inclusi nel backup cloud; Codabar e PDF417 nella scansione dal vivo (valutare i falsi positivi); build di debug installabile accanto alla release.
+- [ ] **Apertura file `.c4rds` da Files**: rimandata, richiederebbe di proporre C4rds per ogni file di tipo sconosciuto. L'importazione dalle Impostazioni funziona.
 - [ ] **Drag & Drop Manuale (UI)**:
   - Il database è già pronto (campo `displayOrder`), manca solo l'implementazione visiva dei gesture detector sulla `LazyColumn` per spostare le tessere a piacimento.
 - [ ] **Wear OS Companion**:

@@ -1,0 +1,3 @@
+- Shared card links no longer send the card number to the web server hosting the page.
+- The page opened by shared links is now in English and Italian.
+- Codabar codes read from an image keep their start and stop letters.

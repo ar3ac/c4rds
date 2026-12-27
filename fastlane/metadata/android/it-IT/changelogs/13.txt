@@ -1,0 +1,3 @@
+- I link delle tessere condivise non inviano più il numero al server che ospita la pagina.
+- La pagina aperta dai link condivisi ora è in inglese e in italiano.
+- I codici Codabar letti da un'immagine mantengono le lettere iniziale e finale.
