@@ -1,0 +1,6 @@
+- Online logo search now starts only when you tap Search, and the privacy texts name the services used.
+- Typed numbers that are not valid EAN/UPC codes now get a Code 128 barcode, including already saved cards.
+- The card name is readable again: less used actions moved to a menu.
+- One image button now gathers all logo choices, including removal.
+- New cards go to the end of a manually sorted list.
+- Shortcuts show favorites first; the last card is no longer covered.

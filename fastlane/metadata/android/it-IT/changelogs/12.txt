@@ -1,0 +1,6 @@
+- La ricerca loghi online parte solo quando premi Cerca, e i testi sulla privacy indicano i servizi usati.
+- I numeri digitati che non sono codici EAN/UPC validi ora hanno un codice Code 128, anche nelle tessere già salvate.
+- Il nome della tessera è di nuovo leggibile: le azioni meno usate sono in un menu.
+- Un solo pulsante immagine per scegliere o togliere il logo.
+- Le nuove tessere vanno in fondo se hai ordinato la lista a mano.
+- Preferiti per primi nelle scorciatoie.
