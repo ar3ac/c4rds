@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.github.ar3ac.c4rds.data.model.CardEntity
 import io.github.ar3ac.c4rds.data.repository.CardRepository
+import io.github.ar3ac.c4rds.utils.BarcodeGenerator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -79,13 +80,7 @@ class AddEditViewModel(
 
         // Auto-rilevamento intelligente: rimuovi qualsiasi tipo di spazio vuoto (interno, iniziale, finale)
         if (!isUserCustomFormat) {
-            val cleanValue = newValue.replace("\\s+".toRegex(), "")
-            barcodeFormat = when {
-                cleanValue.length == 13 && cleanValue.all { it.isDigit() } -> "EAN_13"
-                cleanValue.length == 8 && cleanValue.all { it.isDigit() } -> "EAN_8"
-                cleanValue.length == 12 && cleanValue.all { it.isDigit() } -> "UPC_A"
-                else -> "CODE_128"
-            }
+            barcodeFormat = BarcodeGenerator.detectFormat(newValue.replace("\\s+".toRegex(), ""))
         }
     }
 

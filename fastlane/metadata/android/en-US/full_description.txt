@@ -1,7 +1,8 @@
 A native, simple, lightning-fast and 100% offline-first Android application to manage your loyalty cards and barcodes (supermarkets, shops, gyms, clubs).
 
 Features:
-• Privacy-friendly: No account required, zero tracking, no data sent to external servers.
+• Privacy-friendly: No account required and zero tracking. Card numbers stay on your device unless you share or back them up.
+• Internet use: the public brand list is downloaded from ar3ac.github.io at startup. The optional online logo search sends the text you search for to seeklogo.com and clearbit.com, only when you tap Search, and loads images from Seeklogo and Google (gstatic.com).
 • Fast, targeted barcode and QR code scanner.
 • Automatic 100% screen brightness on card detail view for effortless checkout scanning.
 • Android App Shortcuts & Pinned Home shortcuts to open favorite cards instantly.

@@ -40,6 +40,10 @@ object BrandHelper {
         return knownBrands + cloud
     }
 
+    /** Whole-word match, for names short enough to appear inside other words ("Pam" in "Pamela"). */
+    internal fun containsWord(text: String, word: String): Boolean =
+        text.split(Regex("[^\\p{L}\\p{N}]+")).any { it == word }
+
     fun getBrandInfo(cardName: String, customLogoPath: String? = null): BrandInfo {
         if (customLogoPath != null && java.io.File(customLogoPath).exists()) {
             return BrandInfo(cardName, null, customLogoPath)
@@ -58,9 +62,9 @@ object BrandHelper {
             nameLower.contains("decathlon") -> return BrandInfo("Decathlon", R.drawable.ic_brand_decathlon)
             nameLower.contains("ikea") -> return BrandInfo("IKEA", R.drawable.ic_brand_ikea)
             nameLower.contains("tigot") -> return BrandInfo("Tigotà", R.drawable.ic_brand_tigota)
-            nameLower.contains("crai") -> return BrandInfo("Crai", R.drawable.ic_brand_crai)
-            nameLower.contains("md") -> return BrandInfo("MD", R.drawable.ic_brand_md)
-            nameLower.contains("pam") -> return BrandInfo("Pam", R.drawable.ic_brand_pam)
+            containsWord(nameLower, "crai") -> return BrandInfo("Crai", R.drawable.ic_brand_crai)
+            containsWord(nameLower, "md") -> return BrandInfo("MD", R.drawable.ic_brand_md)
+            containsWord(nameLower, "pam") -> return BrandInfo("Pam", R.drawable.ic_brand_pam)
             nameLower.contains("bennet") -> return BrandInfo("Bennet", R.drawable.ic_brand_bennet)
             nameLower.contains("despar") || nameLower.contains("spar") -> return BrandInfo("Despar", R.drawable.ic_brand_despar)
             nameLower.contains("sephora") -> return BrandInfo("Sephora", R.drawable.ic_brand_sephora)

@@ -142,7 +142,8 @@ fun HomeScreen(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { showAddDialog = true },
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                // The extended FAB hides its text from screen readers: the label goes on the icon
+                icon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_card)) },
                 text = { Text(stringResource(R.string.add_card)) },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
@@ -184,7 +185,8 @@ fun HomeScreen(
 
                 LazyColumn(
                     state = lazyListState,
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    // Bottom space lets the last card scroll clear of the "Add card" button
+                    contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 88.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
@@ -390,7 +392,7 @@ fun CardItemRow(
 
             Box {
                 IconButton(onClick = { menuExpanded = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = null)
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.more_options))
                 }
                 DropdownMenu(
                     expanded = menuExpanded,

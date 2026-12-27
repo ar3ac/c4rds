@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
@@ -45,6 +46,7 @@ import io.github.ar3ac.c4rds.R
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.ar3ac.c4rds.utils.BarcodeGenerator
@@ -63,6 +65,7 @@ fun CardDetailScreen(
 
     val cardState by viewModel.card.collectAsState()
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var menuExpanded by remember { mutableStateOf(false) }
     var showFullscreenBarcode by remember { mutableStateOf(false) }
     var isBarcodeRotated by remember { mutableStateOf(false) }
 
@@ -80,7 +83,13 @@ fun CardDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(currentCard?.name ?: stringResource(R.string.card_detail_title)) },
+                title = {
+                    Text(
+                        text = currentCard?.name ?: stringResource(R.string.card_detail_title),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -88,9 +97,6 @@ fun CardDetailScreen(
                 },
                 actions = {
                     if (currentCard != null) {
-                        IconButton(onClick = { ShortcutHelper.createCardShortcut(context, currentCard) }) {
-                            Icon(Icons.AutoMirrored.Filled.Shortcut, contentDescription = stringResource(R.string.menu_add_to_home))
-                        }
                         IconButton(onClick = {
                             val sendIntent: Intent = Intent().apply {
                                 action = Intent.ACTION_SEND
@@ -109,29 +115,60 @@ fun CardDetailScreen(
                         }) {
                             Icon(Icons.Default.Share, contentDescription = stringResource(R.string.share))
                         }
-                        IconButton(onClick = { copyToClipboard() }) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.copy))
-                        }
-                        IconButton(onClick = {
-                            viewModel.toggleFavorite {
-                                Toast.makeText(context, context.getString(R.string.favorite_max_limit), Toast.LENGTH_SHORT).show()
-                            }
-                        }) {
-                            Icon(
-                                imageVector = if (currentCard.favorite) Icons.Default.Star else Icons.Outlined.StarOutline,
-                                contentDescription = stringResource(R.string.favorite_toggle),
-                                tint = if (currentCard.favorite) Color(0xFFFFB800) else MaterialTheme.colorScheme.onSurface
-                            )
-                        }
                         IconButton(onClick = { onEditClick(currentCard.id) }) {
                             Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                         }
-                        IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(
-                                Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.delete),
-                                tint = MaterialTheme.colorScheme.error
-                            )
+                        Box {
+                            IconButton(onClick = { menuExpanded = true }) {
+                                Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.more_options))
+                            }
+                            DropdownMenu(
+                                expanded = menuExpanded,
+                                onDismissRequest = { menuExpanded = false }
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.favorite_toggle)) },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = if (currentCard.favorite) Icons.Default.Star else Icons.Outlined.StarOutline,
+                                            contentDescription = null,
+                                            tint = if (currentCard.favorite) Color(0xFFFFB800) else LocalContentColor.current
+                                        )
+                                    },
+                                    onClick = {
+                                        menuExpanded = false
+                                        viewModel.toggleFavorite {
+                                            Toast.makeText(context, context.getString(R.string.favorite_max_limit), Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.menu_add_to_home)) },
+                                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.Shortcut, contentDescription = null) },
+                                    onClick = {
+                                        menuExpanded = false
+                                        ShortcutHelper.createCardShortcut(context, currentCard)
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.copy)) },
+                                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                                    onClick = {
+                                        menuExpanded = false
+                                        copyToClipboard()
+                                    }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.menu_delete), color = MaterialTheme.colorScheme.error) },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                    },
+                                    onClick = {
+                                        menuExpanded = false
+                                        showDeleteDialog = true
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -300,7 +337,10 @@ fun CardDetailScreen(
 
                 // Formato del codice a barre
                 Text(
-                    text = stringResource(R.string.format_label, currentCard.barcodeFormat),
+                    text = stringResource(
+                        R.string.format_label,
+                        BarcodeGenerator.resolveFormat(currentCard.barcodeValue, currentCard.barcodeFormat).name
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center

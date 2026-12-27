@@ -18,13 +18,7 @@ object BarcodeGenerator {
     ): Bitmap? {
         if (value.isBlank()) return null
 
-        var zxingFormat = mapFormatNameToZxing(formatName) ?: BarcodeFormat.CODE_128
-        
-        // Retro-compatibility fix: If a card was saved as UPC_A but has 13 digits (starts with 0), ZXing will crash.
-        // We seamlessly convert it to EAN_13 at render time.
-        if (zxingFormat == BarcodeFormat.UPC_A && value.length == 13) {
-            zxingFormat = BarcodeFormat.EAN_13
-        }
+        val zxingFormat = resolveFormat(value, formatName)
 
         val is2D = zxingFormat == BarcodeFormat.QR_CODE || zxingFormat == BarcodeFormat.DATA_MATRIX
         val actualHeight = if (is2D) {
@@ -63,6 +57,41 @@ object BarcodeGenerator {
             e.printStackTrace()
             null
         }
+    }
+
+    /** Guesses the format of a typed code. EAN/UPC are only used when their check digit is right. */
+    fun detectFormat(value: String): String {
+        if (!hasValidCheckDigit(value)) return "CODE_128"
+        return when (value.length) {
+            13 -> "EAN_13"
+            12 -> "UPC_A"
+            8 -> "EAN_8"
+            else -> "CODE_128"
+        }
+    }
+
+    /** Returns the format to draw, which can differ from the saved one when that cannot hold [value]. */
+    fun resolveFormat(value: String, formatName: String): BarcodeFormat {
+        val saved = mapFormatNameToZxing(formatName) ?: BarcodeFormat.CODE_128
+        // Cards saved as UPC_A with 13 digits (leading 0) are EAN_13 codes.
+        val format = if (saved == BarcodeFormat.UPC_A && value.length == 13) BarcodeFormat.EAN_13 else saved
+        val fullLength = when (format) {
+            BarcodeFormat.EAN_13 -> 13
+            BarcodeFormat.UPC_A -> 12
+            BarcodeFormat.EAN_8 -> 8
+            else -> return format
+        }
+        // ZXing refuses a wrong check digit, so store-specific numbers are drawn as CODE_128.
+        return if (value.length == fullLength && !hasValidCheckDigit(value)) BarcodeFormat.CODE_128 else format
+    }
+
+    /** GS1 mod-10 check: from the right, digits before the check digit weigh 3, 1, 3, 1... */
+    private fun hasValidCheckDigit(value: String): Boolean {
+        if (value.length < 2 || value.any { it !in '0'..'9' }) return false
+        val sum = value.dropLast(1).reversed().withIndex().sumOf { (index, digit) ->
+            (digit - '0') * if (index % 2 == 0) 3 else 1
+        }
+        return (10 - sum % 10) % 10 == value.last() - '0'
     }
 
     fun mapFormatNameToZxing(formatName: String): BarcodeFormat? {

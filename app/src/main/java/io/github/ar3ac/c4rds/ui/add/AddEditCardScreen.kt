@@ -13,12 +13,17 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -52,6 +57,7 @@ fun AddEditCardScreen(
     onBackClick: () -> Unit,
     onScanClick: () -> Unit = {}
 ) {
+    var showLogoMenu by remember { mutableStateOf(false) }
     var showBrandSelectorDialog by remember { mutableStateOf(false) }
     var showWebLogoSearchDialog by remember { mutableStateOf(false) }
     var expandedDropdown by remember { mutableStateOf(false) }
@@ -69,7 +75,6 @@ fun AddEditCardScreen(
     ) { uri ->
         if (uri != null) {
             viewModel.copyUriAndSetCustomLogo(context, uri)
-            showWebLogoSearchDialog = false
         }
     }
 
@@ -108,7 +113,7 @@ fun AddEditCardScreen(
                 }
             }
 
-            // Campo di Testo Pulito per Nome Tessera + Tasto Lente a Destra per aprire il catalogo marchi
+            // Card name, with the logo button on the left
             OutlinedTextField(
                 value = viewModel.name,
                 onValueChange = {
@@ -117,49 +122,87 @@ fun AddEditCardScreen(
                 },
                 label = { Text(stringResource(R.string.store_brand_name)) },
                 placeholder = { Text(stringResource(R.string.store_brand_name_hint)) },
-                leadingIcon = if (currentBrandInfo.iconResId != null || currentBrandInfo.localFilePath != null) {
-                    {
-                        Box(
-                            contentAlignment = Alignment.BottomEnd,
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .clickable { showWebLogoSearchDialog = true }
-                                .padding(4.dp)
+                leadingIcon = {
+                    // Single entry point for the card logo: included brands, gallery or online search
+                    Box {
+                        IconButton(onClick = { showLogoMenu = true }) {
+                            if (currentBrandInfo.iconResId != null || currentBrandInfo.localFilePath != null) {
+                                Box(contentAlignment = Alignment.BottomEnd) {
+                                    io.github.ar3ac.c4rds.ui.components.BrandIcon(
+                                        brand = currentBrandInfo,
+                                        contentDescription = stringResource(R.string.choose_logo),
+                                        modifier = Modifier
+                                            .size(32.dp)
+                                            .clip(CircleShape)
+                                    )
+                                    Surface(
+                                        shape = CircleShape,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(14.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Edit,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onPrimary,
+                                            modifier = Modifier.padding(2.dp)
+                                        )
+                                    }
+                                }
+                            } else {
+                                // Tinted so it reads as a button, unlike the decorative icons of the other fields
+                                Surface(
+                                    shape = CircleShape,
+                                    color = MaterialTheme.colorScheme.primaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(36.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.AddPhotoAlternate,
+                                        contentDescription = stringResource(R.string.choose_logo),
+                                        modifier = Modifier.padding(7.dp)
+                                    )
+                                }
+                            }
+                        }
+                        DropdownMenu(
+                            expanded = showLogoMenu,
+                            onDismissRequest = { showLogoMenu = false }
                         ) {
-                            io.github.ar3ac.c4rds.ui.components.BrandIcon(
-                                brand = currentBrandInfo,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.included_brands)) },
+                                leadingIcon = { Icon(Icons.Default.Storefront, contentDescription = null) },
+                                onClick = {
+                                    showLogoMenu = false
+                                    showBrandSelectorDialog = true
+                                }
                             )
-                            Surface(
-                                shape = CircleShape,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(14.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Edit,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.padding(2.dp)
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.choose_image_gallery)) },
+                                leadingIcon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null) },
+                                onClick = {
+                                    showLogoMenu = false
+                                    galleryLauncher.launch("image/*")
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.search_logo_online)) },
+                                leadingIcon = { Icon(Icons.Default.Language, contentDescription = null) },
+                                onClick = {
+                                    showLogoMenu = false
+                                    showWebLogoSearchDialog = true
+                                }
+                            )
+                            if (viewModel.customLogoPath != null) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.remove_custom_logo)) },
+                                    leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null) },
+                                    onClick = {
+                                        showLogoMenu = false
+                                        viewModel.customLogoPath = null
+                                    }
                                 )
                             }
                         }
-                    }
-                } else {
-                    {
-                        IconButton(onClick = { showWebLogoSearchDialog = true }) {
-                            Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_logo_online))
-                        }
-                    }
-                },
-                trailingIcon = {
-                    IconButton(onClick = { showBrandSelectorDialog = true }) {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = stringResource(R.string.select_brand_logo)
-                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
@@ -305,6 +348,8 @@ fun AddEditCardScreen(
                 onDismiss = { showBrandSelectorDialog = false },
                 onBrandSelected = { selectedBrand ->
                     viewModel.name = selectedBrand.brandName
+                    // A custom logo would hide the brand the user has just picked
+                    viewModel.customLogoPath = null
                     showBrandSelectorDialog = false
                 }
             )
@@ -317,8 +362,7 @@ fun AddEditCardScreen(
                 onLogoSelected = { logoUrl ->
                     viewModel.downloadAndSetCustomLogo(context, logoUrl)
                     showWebLogoSearchDialog = false
-                },
-                onGalleryClick = { galleryLauncher.launch("image/*") }
+                }
             )
         }
     }
@@ -429,16 +473,12 @@ fun BrandSelectorDialog(
 fun WebLogoSearchDialog(
     viewModel: AddEditViewModel,
     onDismiss: () -> Unit,
-    onLogoSelected: (String) -> Unit,
-    onGalleryClick: () -> Unit
+    onLogoSelected: (String) -> Unit
 ) {
     var searchQuery by remember { mutableStateOf(viewModel.name) }
 
-    LaunchedEffect(Unit) {
-        if (searchQuery.isNotBlank()) {
-            viewModel.searchWebLogos(searchQuery)
-        }
-    }
+    // Nothing is sent to the online services until the user taps "Search".
+    var hasSearched by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -455,27 +495,6 @@ fun WebLogoSearchDialog(
                     .fillMaxWidth()
                     .heightIn(max = 500.dp)
             ) {
-                Button(
-                    onClick = onGalleryClick,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
-                ) {
-                    Icon(androidx.compose.material.icons.Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.choose_image_gallery))
-                }
-                
-                Spacer(modifier = Modifier.height(16.dp))
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                Text(
-                    stringResource(R.string.or_search_web),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
@@ -495,16 +514,28 @@ fun WebLogoSearchDialog(
                 )
 
                 Button(
-                    onClick = { viewModel.searchWebLogos(searchQuery) },
+                    onClick = {
+                        hasSearched = true
+                        viewModel.searchWebLogos(searchQuery)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = searchQuery.isNotBlank() && !viewModel.isSearchingLogo
                 ) {
                     Text(if (viewModel.isSearchingLogo) stringResource(R.string.searching) else stringResource(R.string.search_button))
                 }
                 
+                Text(
+                    stringResource(R.string.logo_search_privacy_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+
                 Spacer(modifier = Modifier.height(16.dp))
 
-                if (viewModel.isSearchingLogo) {
+                if (!hasSearched) {
+                    // No search requested yet: show neither results nor the "no results" text.
+                } else if (viewModel.isSearchingLogo) {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }

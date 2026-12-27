@@ -9,6 +9,7 @@
     <string name="save">Save</string>
     <string name="share">Share</string>
     <string name="copy">Copy</string>
+    <string name="more_options">More options</string>
     <string name="search_placeholder">Search card or nickname…</string>
     <string name="settings">Settings</string>
     <string name="add_card">Add card</string>
@@ -62,6 +63,8 @@
     <string name="save_card_button">Save Card</string>
     <string name="custom_logo">Custom Logo</string>
     <string name="choose_from_gallery">Choose from gallery</string>
+    <string name="choose_logo">Choose logo</string>
+    <string name="included_brands">Included brands</string>
     <string name="search_logo_online">Search logo online</string>
     <string name="remove_custom_logo">Remove custom logo</string>
     <string name="error_enter_name">Please enter a card name</string>
@@ -69,10 +72,10 @@
     <string name="select_brand_logo">Choose Brand Logo</string>
     <string name="search_logo_web_title">Search Web Logo</string>
     <string name="choose_image_gallery">Choose image from Gallery</string>
-    <string name="or_search_web">Or search the Web (Favicon):</string>
     <string name="store_or_domain_hint">Store name or domain…</string>
     <string name="search_button">Search</string>
     <string name="searching">Searching…</string>
+    <string name="logo_search_privacy_note">Tapping Search sends this text to seeklogo.com and clearbit.com. Images are loaded from Seeklogo and Google.</string>
     <string name="no_logo_results">No results. Try typing the exact store name (e.g. \'ikea\').</string>
     <string name="filter_brands_hint">Filter brands…</string>
 
@@ -95,7 +98,7 @@
     <string name="import_title">Import</string>
     <string name="share_whole_wallet">Share entire Family Wallet (.c4rds)</string>
     <string name="privacy_security_title">Privacy &amp; Security</string>
-    <string name="privacy_points">• Offline-First Architecture: Your cards and scans always work, even without network.\n• Internet Connection: Used solely to synchronize brand logos in the background.\n• Zero Tracking: No analytics, profiling, ads, or Firebase.\n• Private Data: Your loyalty cards and barcodes never leave your device.\n• Android Auto Backup: Your cards are protected by Android system backups.</string>
+    <string name="privacy_points">• Offline-First Architecture: Your cards and scans always work, even without network.\n• Internet Connection: At startup the app downloads the public brand list from ar3ac.github.io. Only when you tap Search in the logo search, the text you typed is sent to seeklogo.com and autocomplete.clearbit.com, and result images are loaded from Seeklogo and Google (gstatic.com).\n• Zero Tracking: No analytics, profiling, ads, or Firebase.\n• Private Data: Your card numbers stay on your device unless you share or back them up.\n• Android Auto Backup: Your cards are protected by Android system backups.</string>
     <string name="buy_me_a_coffee">☕ Buy me a coffee</string>
     <string name="restore_dialog_title">Restore Cards (%d found)</string>
     <string name="restore_dialog_message">How would you like to import cards from the JSON file?</string>

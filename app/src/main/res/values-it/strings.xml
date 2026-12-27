@@ -9,6 +9,7 @@
     <string name="save">Salva</string>
     <string name="share">Condividi</string>
     <string name="copy">Copia</string>
+    <string name="more_options">Altre opzioni</string>
     <string name="search_placeholder">Cerca tessera o nickname…</string>
     <string name="settings">Impostazioni</string>
     <string name="add_card">Aggiungi carta</string>
@@ -62,6 +63,8 @@
     <string name="save_card_button">Salva Tessera</string>
     <string name="custom_logo">Logo Personalizzato</string>
     <string name="choose_from_gallery">Scegli dalla galleria</string>
+    <string name="choose_logo">Scegli logo</string>
+    <string name="included_brands">Marchi inclusi</string>
     <string name="search_logo_online">Cerca logo online</string>
     <string name="remove_custom_logo">Rimuovi logo personalizzato</string>
     <string name="error_enter_name">Inserisci un nome per la tessera</string>
@@ -69,10 +72,10 @@
     <string name="select_brand_logo">Scegli Logo Ufficiale</string>
     <string name="search_logo_web_title">Cerca Logo Web</string>
     <string name="choose_image_gallery">Scegli un\'immagine dalla Galleria</string>
-    <string name="or_search_web">Oppure cerca sul Web (Favicon):</string>
     <string name="store_or_domain_hint">Nome negozio o dominio…</string>
     <string name="search_button">Cerca</string>
     <string name="searching">Ricerca in corso…</string>
+    <string name="logo_search_privacy_note">Premendo Cerca, questo testo viene inviato a seeklogo.com e clearbit.com. Le immagini vengono caricate da Seeklogo e Google.</string>
     <string name="no_logo_results">Nessun risultato. Prova a inserire il nome esatto del negozio (es. \'esselunga\').</string>
     <string name="filter_brands_hint">Filtra brand…</string>
 
@@ -95,7 +98,7 @@
     <string name="import_title">Importa</string>
     <string name="share_whole_wallet">Condividi intero Portafoglio Famiglia (.c4rds)</string>
     <string name="privacy_security_title">Privacy &amp; Sicurezza</string>
-    <string name="privacy_points">• Architettura Offline-First: Le tue carte e scansioni funzionano sempre, anche senza rete.\n• Rete Internet: Usata unicamente per sincronizzare i loghi dei marchi in background.\n• Zero Tracciamento: Nessuna analisi, profilazione, pubblicità o Firebase.\n• Dati Privati: Le tue tessere e codici a barre non lasciano mai il tuo dispositivo.\n• Android Auto Backup: Le tue tessere sono protette anche dai backup di sistema Android.</string>
+    <string name="privacy_points">• Architettura Offline-First: Le tue carte e scansioni funzionano sempre, anche senza rete.\n• Rete Internet: All\'avvio l\'app scarica l\'elenco pubblico dei marchi da ar3ac.github.io. Solo quando premi Cerca nella ricerca loghi, il testo scritto viene inviato a seeklogo.com e autocomplete.clearbit.com, e le immagini dei risultati vengono caricate da Seeklogo e Google (gstatic.com).\n• Zero Tracciamento: Nessuna analisi, profilazione, pubblicità o Firebase.\n• Dati Privati: I numeri delle tessere restano sul tuo dispositivo, a meno che tu non li condivida o ne faccia un backup.\n• Android Auto Backup: Le tue tessere sono protette anche dai backup di sistema Android.</string>
     <string name="buy_me_a_coffee">☕ Buy me a coffee</string>
     <string name="restore_dialog_title">Ripristino Tessere (%d trovate)</string>
     <string name="restore_dialog_message">Come desideri importare le tessere dal file JSON?</string>

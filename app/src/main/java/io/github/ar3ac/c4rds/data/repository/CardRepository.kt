@@ -30,8 +30,10 @@ class CardRepository(
         return cardDao.getCardByIdFlow(id)
     }
 
+    /** Adds a new card: last when the user has a manual order, otherwise in the default sorting. */
     suspend fun insertCard(card: CardEntity): Long {
-        return cardDao.insertCard(card)
+        val lastOrder = cardDao.getLastDisplayOrder()
+        return cardDao.insertCard(card.copy(displayOrder = if (lastOrder > 0) lastOrder + 1 else 0))
     }
 
     suspend fun updateCard(card: CardEntity) {

@@ -112,8 +112,12 @@ object ShortcutHelper {
         }
     }
 
+    /** Favorites first, then the other cards, both in list order. */
+    internal fun selectShortcutCards(cards: List<CardEntity>): List<CardEntity> =
+        cards.sortedByDescending { it.favorite }.take(4)
+
     fun updateDynamicShortcuts(context: Context, cards: List<CardEntity>) {
-        val shortcuts = cards.take(4).map { card ->
+        val shortcuts = selectShortcutCards(cards).map { card ->
             val brandInfo = BrandHelper.getBrandInfo(card.name, card.customLogoPath)
             val icon = createShortcutIcon(context, card.name, brandInfo)
 

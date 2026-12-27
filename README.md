@@ -24,7 +24,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 
 ## 🚀 Key Features
 
-- 🔒 **Privacy-First & Offline-First**: Your cards, barcodes, and backups remain strictly on your device. Internet access is used exclusively to fetch public brand logos. No user accounts, no analytics, no ad tracking, and no proprietary cloud SDKs.
+- 🔒 **Privacy-First & Offline-First**: Your card numbers stay on your device unless you share or back them up. Internet access is used only for the public brand list and the optional online logo search. No user accounts, no analytics, no ad tracking, and no proprietary cloud SDKs.
 - 📸 **100% Open-Source Barcode & QR Scanner**: Powered by **CameraX** and **ZXing Core** (`com.google.zxing:core`).
   - Sensor-rotation aware (handles 0°, 90°, 180°, and 270° orientations seamlessly).
   - Handles CameraX memory rowStride buffer alignment cleanly.
@@ -75,7 +75,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
   - GitHub Releases publish signed release APKs built on JDK 21, verified bit-for-bit reproducible for F-Droid (`Binaries` & `AllowedAPKSigningKeys`).
 - **Permissions**:
   - `android.permission.CAMERA`: Used strictly for live barcode/QR scanning via CameraX and ZXing.
-  - `android.permission.INTERNET`: Used exclusively to fetch public brand logos (`https://ar3ac.github.io/c4rds-share/brands.json`) and for optional user-initiated online logo search when adding/editing a card (Seeklogo / Clearbit / Favicon). Zero user data, cards, or telemetry are ever transmitted.
+  - `android.permission.INTERNET`: Used exclusively to fetch public brand logos (`https://ar3ac.github.io/c4rds-share/brands.json`) and for the optional online logo search, which sends the searched text to `seeklogo.com` and `autocomplete.clearbit.com` only when the user taps Search, and loads images from Seeklogo and Google (`gstatic.com`). Card numbers and telemetry are never sent to these services.
 - **Deep Link Navigation**: Handled in `NavGraph.kt` and `AndroidManifest.xml` supporting `c4rds://`, `mycards://`, and `https://ar3ac.github.io/c4rds-share/create` URI schemes.
 - **Brand Fallback System**: Implemented in `BrandIcon.kt`, providing three tiers of visual representation: local custom asset -> cloud cache -> deterministic colored monogram badge.
 

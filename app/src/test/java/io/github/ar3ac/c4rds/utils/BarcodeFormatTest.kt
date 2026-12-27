@@ -67,5 +67,24 @@ class BarcodeFormatTest {
         assertFalse("First pixel column should be white (quiet zone)", matrix.get(0, 50))
         assertFalse("Last pixel column should be white (quiet zone)", matrix.get(matrix.width - 1, 50))
     }
-}
 
+    @Test
+    fun testDetectFormatRequiresValidCheckDigit() {
+        assertEquals("EAN_8", BarcodeGenerator.detectFormat("55512343"))
+        assertEquals("CODE_128", BarcodeGenerator.detectFormat("55512345"))
+        assertEquals("EAN_13", BarcodeGenerator.detectFormat("4006381333931"))
+        assertEquals("CODE_128", BarcodeGenerator.detectFormat("4006381333932"))
+        assertEquals("UPC_A", BarcodeGenerator.detectFormat("036000291452"))
+        assertEquals("CODE_128", BarcodeGenerator.detectFormat("036000291453"))
+        assertEquals("CODE_128", BarcodeGenerator.detectFormat("ABCDEFGH"))
+        assertEquals("CODE_128", BarcodeGenerator.detectFormat(""))
+    }
+
+    @Test
+    fun testResolveFormatFallsBackForSavedCards() {
+        assertEquals(BarcodeFormat.CODE_128, BarcodeGenerator.resolveFormat("55512345", "EAN_8"))
+        assertEquals(BarcodeFormat.EAN_8, BarcodeGenerator.resolveFormat("55512343", "EAN_8"))
+        assertEquals(BarcodeFormat.EAN_13, BarcodeGenerator.resolveFormat("0036000291452", "UPC_A"))
+        assertEquals(BarcodeFormat.QR_CODE, BarcodeGenerator.resolveFormat("55512345", "QR_CODE"))
+    }
+}

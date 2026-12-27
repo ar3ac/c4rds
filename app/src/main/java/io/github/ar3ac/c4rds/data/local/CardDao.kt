@@ -36,6 +36,9 @@ interface CardDao {
     @Query("SELECT * FROM cards ORDER BY favorite DESC, name ASC LIMIT :limit")
     suspend fun getTopCards(limit: Int): List<CardEntity>
 
+    @Query("SELECT COALESCE(MAX(displayOrder), 0) FROM cards")
+    suspend fun getLastDisplayOrder(): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCard(card: CardEntity): Long
 
