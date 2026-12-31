@@ -1,0 +1,2 @@
+- Nuovi loghi: Tesco, Sainsbury's, Boots, Kroger, CVS e Walgreens.
+- Il messaggio "Scorciatoia aggiunta alla Home!" compare solo dopo la conferma.

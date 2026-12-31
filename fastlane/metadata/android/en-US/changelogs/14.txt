@@ -1,0 +1,2 @@
+- New logos: Tesco, Sainsbury's, Boots, Kroger, CVS and Walgreens.
+- The "Shortcut added to Home Screen!" message now appears only after you confirm.
