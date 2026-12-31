@@ -1,5 +1,6 @@
 package io.github.ar3ac.c4rds.utils
 
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -106,10 +107,14 @@ object ShortcutHelper {
             .setIntent(intent)
             .build()
 
-        val success = ShortcutManagerCompat.requestPinShortcut(context, shortcutInfo, null)
-        if (success) {
-            Toast.makeText(context, context.getString(R.string.shortcut_added), Toast.LENGTH_SHORT).show()
-        }
+        // The launcher sends this only after the user confirms: nothing is shown if they cancel
+        val pinnedCallback = PendingIntent.getBroadcast(
+            context,
+            0,
+            Intent(context, ShortcutPinnedReceiver::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        ShortcutManagerCompat.requestPinShortcut(context, shortcutInfo, pinnedCallback.intentSender)
     }
 
     /** Favorites first, then the other cards, both in list order. */

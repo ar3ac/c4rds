@@ -52,7 +52,7 @@
     <string name="edit_card_title">Edit Card</string>
     <string name="new_card_title">New Card</string>
     <string name="store_brand_name">Store / Brand Name</string>
-    <string name="store_brand_name_hint">e.g. IKEA, Decathlon, Supermarket…</string>
+    <string name="store_brand_name_hint">e.g. Tesco, Kroger, IKEA…</string>
     <string name="nickname_notes">Nickname / Notes</string>
     <string name="nickname_notes_hint">Optional - e.g. Personal, Family, Dad</string>
     <string name="barcode_value">Barcode / Card Number</string>

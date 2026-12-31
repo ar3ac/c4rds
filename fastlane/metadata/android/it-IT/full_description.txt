@@ -1,11 +1,15 @@
-Un'applicazione Android nativa, semplice, ultra-veloce e 100% offline-first per gestire le tue tessere fedeltà e codici a barre (supermercati, negozi, palestre, club).
+Tieni tutte le tessere fedeltà sul telefono e mostrale alla cassa, anche senza Internet. Senza account, pubblicità o tracciamento.
+
+Aggiungi alla schermata Home la tessera che usi di più: alla cassa basta un tocco e il codice è già aperto, con la luminosità al massimo.
+
+Riconosce da sola le principali catene presenti in Italia, come Esselunga, Conad, Coop ed Eurospin, e mostra il loro logo.
 
 Caratteristiche:
 • Privacy-friendly: nessun account richiesto e nessun tracciamento. I numeri delle tessere restano sul dispositivo, a meno che tu non li condivida o ne faccia un backup.
 • Uso di Internet: all'avvio viene scaricato l'elenco pubblico dei marchi da ar3ac.github.io. La ricerca loghi online, facoltativa, invia il testo cercato a seeklogo.com e clearbit.com solo quando premi Cerca, e carica le immagini da Seeklogo e Google (gstatic.com).
 • Scansione barcode e codici QR rapida e mirata.
 • Luminosità automatica al 100% all'apertura del dettaglio tessera per facilitare la lettura alle casse.
-• Scorciatoie Android (App Shortcuts) e Pin sulla schermata Home per accedere istantaneamente alle tue tessere preferite.
+• Tieni premuta l'icona dell'app per aprire subito le tessere preferite.
 • Backup e ripristino in formato JSON aperto (.c4rds).
 • Condivisione semplice delle tessere tramite link o file.
 • Ordinamento personalizzato e interfaccia moderna in Material 3.

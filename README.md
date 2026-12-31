@@ -1,13 +1,13 @@
 # C4rds Wallet 💳
 
-A native, ultra-fast, and 100% offline-first Android application to manage your loyalty cards and barcodes (supermarkets, retail stores, gyms, memberships).
+Keep all your loyalty cards on your Android phone and show them at the checkout, even without Internet. Add the card you use most to your home screen: one tap opens its barcode at full brightness.
 
 Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room Database, CameraX, and ZXing.
 
 [![License: GPL v3+](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)](https://android.com)
 [![Android CI](https://github.com/ar3ac/c4rds/actions/workflows/ci.yml/badge.svg)](https://github.com/ar3ac/c4rds/actions/workflows/ci.yml)
-[![F-Droid Ready](https://img.shields.io/badge/F--Droid-Ready-brightgreen.svg)](https://f-droid.org)
+[![F-Droid](https://img.shields.io/f-droid/v/io.github.ar3ac.c4rds.svg?logo=f-droid)](https://f-droid.org/packages/io.github.ar3ac.c4rds/)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support-29abe0?logo=ko-fi&logoColor=white)](https://ko-fi.com/ar3ac)
 
 ---
@@ -17,7 +17,7 @@ Built with modern Android engineering: Kotlin, Jetpack Compose, Material 3, Room
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="30%" alt="Home Screen" />
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_detail.png" width="30%" alt="Card Detail Screen" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_settings.png" width="30%" alt="Settings & Ko-fi" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_shortcut.png" width="30%" alt="Card shortcuts on the home screen" />
 </p>
 
 ---
@@ -96,14 +96,6 @@ gradle assembleDebug
 
 # Build Release APK
 gradle assembleRelease
-```
-
-### Automation Script
-
-The included `build_and_deploy.sh` script automates compilation, copies the output APK to Dropbox for immediate phone testing, and commits/pushes changes to GitHub:
-
-```bash
-./build_and_deploy.sh "commit message"
 ```
 
 ---

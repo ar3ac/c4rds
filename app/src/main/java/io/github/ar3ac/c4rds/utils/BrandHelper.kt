@@ -30,7 +30,13 @@ object BrandHelper {
         BrandInfo("Sephora", R.drawable.ic_brand_sephora),
         BrandInfo("Unieuro", R.drawable.ic_brand_unieuro),
         BrandInfo("MediaWorld", R.drawable.ic_brand_mediaworld),
-        BrandInfo("Leroy Merlin", R.drawable.ic_brand_leroymerlin)
+        BrandInfo("Leroy Merlin", R.drawable.ic_brand_leroymerlin),
+        BrandInfo("Tesco", R.drawable.ic_brand_tesco),
+        BrandInfo("Sainsbury's", R.drawable.ic_brand_sainsburys),
+        BrandInfo("Boots", R.drawable.ic_brand_boots),
+        BrandInfo("Kroger", R.drawable.ic_brand_kroger),
+        BrandInfo("CVS", R.drawable.ic_brand_cvs),
+        BrandInfo("Walgreens", R.drawable.ic_brand_walgreens)
     )
 
     fun getAllBrands(): List<BrandInfo> {
@@ -71,6 +77,12 @@ object BrandHelper {
             nameLower.contains("unieuro") -> return BrandInfo("Unieuro", R.drawable.ic_brand_unieuro)
             nameLower.contains("mediaworld") -> return BrandInfo("MediaWorld", R.drawable.ic_brand_mediaworld)
             nameLower.contains("leroy") -> return BrandInfo("Leroy Merlin", R.drawable.ic_brand_leroymerlin)
+            containsWord(nameLower, "tesco") -> return BrandInfo("Tesco", R.drawable.ic_brand_tesco)
+            nameLower.contains("sainsbury") -> return BrandInfo("Sainsbury's", R.drawable.ic_brand_sainsburys)
+            containsWord(nameLower, "boots") -> return BrandInfo("Boots", R.drawable.ic_brand_boots)
+            nameLower.contains("kroger") -> return BrandInfo("Kroger", R.drawable.ic_brand_kroger)
+            containsWord(nameLower, "cvs") -> return BrandInfo("CVS", R.drawable.ic_brand_cvs)
+            nameLower.contains("walgreens") -> return BrandInfo("Walgreens", R.drawable.ic_brand_walgreens)
         }
 
         // Se non trovato, cerchiamo nei cloud brands

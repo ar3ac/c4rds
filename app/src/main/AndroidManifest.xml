@@ -68,6 +68,11 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Confirms that a card shortcut was added to the home screen -->
+        <receiver
+            android:name=".utils.ShortcutPinnedReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

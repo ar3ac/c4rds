@@ -9,6 +9,7 @@
 - [x] Step 31: Preparazione release `v1.5.4` (versionCode 11): corretta la doppia decodifica dei codici con `+`/`%`, ordine manuale preservato (modifica, ricerca, backup), conferma eliminazione dalla home, scansione di foto grandi, scorciatoie di tessere eliminate, rotazione dopo deep link e testi mancanti in inglese.
 - [x] Step 32: Preparazione release `v1.5.5` (versionCode 12), dal test di fearmikey sulla MR `!54026`: ricerca loghi solo su richiesta e testi privacy corretti, fallback Code 128 per cifra di controllo errata, titolo leggibile nel dettaglio, menu unico per il logo (con rimozione), nuove tessere in fondo, preferiti nelle scorciatoie, loghi Pam/MD/Crai solo su parola intera.
 - [x] Step 33: Preparazione release `v1.5.6` (versionCode 13): dati della tessera nel frammento `#` dei link di condivisione (mai inviati al server), pagina `c4rds-share` in inglese e italiano, lettere start/stop Codabar conservate nella scansione da immagine.
+- [x] Step 34: Preparazione release `v1.5.7` (versionCode 14): messaggio "Scorciatoia aggiunta alla Home!" solo dopo la conferma nel launcher (`ShortcutPinnedReceiver`), loghi Tesco, Sainsbury's, Boots, Kroger, CVS e Walgreens, nuovi testi e screenshot dello store in inglese e italiano.
 
 ---
 
